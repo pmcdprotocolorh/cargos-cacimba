@@ -6,252 +6,311 @@
 <title>Organograma Municipal – Lei nº 230/2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Ferramenta de consulta: resumo no topo, tabela de secretarias, detalhe por secretaria e busca por nome sempre à mão */
-  --bg:#f4f6f8; --surface:#ffffff; --ink:#18232e; --muted:#5b6977; --line:#d9e0e7;
-  --accent:#1d5c8f; --accent-soft:#e3eef7;
-  --ok:#25784a; --ok-soft:#e1f2e8; --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#b3342a; --bad-soft:#f9e3e0; --gray-soft:#eceff2;
-  --s-ef:#1d5c8f; --s-cm:#c0612b; --s-ct:#7a8a2e; --s-ot:#9aa6b2;
-  --f-display:"Source Serif 4", Georgia, serif; --f-body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+  /* Sistema administrativo: faixa institucional, abas de navegação, tabelas densas, indicadores em faixa única */
+  --bg:#f2f4f6; --surface:#ffffff; --ink:#1a2530; --muted:#5d6b78; --line:#dce2e8; --line-strong:#c5ced7; --head:#f6f8fa;
+  --brand:#12304d; --brand-ink:#e9eef3; --brand-muted:#a9b8c6;
+  --accent:#1f5d94; --accent-soft:#e7eff7;
+  --ok:#2c7a4b; --ok-soft:#e6f2ea; --warn:#9c6200; --warn-soft:#faf0dc; --bad:#b0372d; --bad-soft:#f8e6e4; --gray-soft:#e9edf1;
+  --s-ef:#1f5d94; --s-cm:#b9652f; --s-ct:#6f8133; --s-ot:#9aa6b2;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --f-mono:"IBM Plex Mono", ui-monospace, monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#11171d; --surface:#18212a; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2b3743;
-  --accent:#6fb0e6; --accent-soft:#1d3346;
-  --ok:#6cc893; --ok-soft:#173527; --warn:#e7b25a; --warn-soft:#3a2c13; --bad:#f08b80; --bad-soft:#3d1d1a; --gray-soft:#222c36; --s-ef:#6fb0e6; --s-cm:#ee9a62; --s-ct:#b9c86a; --s-ot:#5d6b78;
+  --bg:#12181e; --surface:#19212a; --ink:#e3e9ef; --muted:#97a5b2; --line:#2a3540; --line-strong:#3a4652; --head:#1d2630;
+  --brand:#0c1d2e; --brand-ink:#e3e9ef; --brand-muted:#8fa1b2;
+  --accent:#78aee0; --accent-soft:#1c3247;
+  --ok:#6cc08d; --ok-soft:#173326; --warn:#e2ad55; --warn-soft:#382a12; --bad:#ec8a80; --bad-soft:#3b1d1a; --gray-soft:#232d37;
+  --s-ef:#78aee0; --s-cm:#e39b68; --s-ct:#b3c46b; --s-ot:#5d6b78;
   color-scheme:dark; } }
 :root[data-theme="dark"]{
-  --bg:#11171d; --surface:#18212a; --ink:#e6ecf1; --muted:#9aa8b5; --line:#2b3743;
-  --accent:#6fb0e6; --accent-soft:#1d3346;
-  --ok:#6cc893; --ok-soft:#173527; --warn:#e7b25a; --warn-soft:#3a2c13; --bad:#f08b80; --bad-soft:#3d1d1a; --gray-soft:#222c36; --s-ef:#6fb0e6; --s-cm:#ee9a62; --s-ct:#b9c86a; --s-ot:#5d6b78;
+  --bg:#12181e; --surface:#19212a; --ink:#e3e9ef; --muted:#97a5b2; --line:#2a3540; --line-strong:#3a4652; --head:#1d2630;
+  --brand:#0c1d2e; --brand-ink:#e3e9ef; --brand-muted:#8fa1b2;
+  --accent:#78aee0; --accent-soft:#1c3247;
+  --ok:#6cc08d; --ok-soft:#173326; --warn:#e2ad55; --warn-soft:#382a12; --bad:#ec8a80; --bad-soft:#3b1d1a; --gray-soft:#232d37;
+  --s-ef:#78aee0; --s-cm:#e39b68; --s-ct:#b3c46b; --s-ot:#5d6b78;
   color-scheme:dark; }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);}
-a{color:var(--accent)}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body);font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:22px}
-header{display:grid;gap:4px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
-h1{font-size:28px}
-h2{font-size:21px}
-h3{font-size:17px}
-.sub{color:var(--muted);font-size:13.5px}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:600;text-wrap:balance}
+h1{font-size:17px}
+h2{font-size:16px}
+h3{font-size:14px}
+code{font-family:var(--f-mono);font-size:12px}
+
+/* faixa institucional e abas */
+.topbar{background:var(--brand);color:var(--brand-ink)}
+.tb-inner{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:grid;gap:1px}
+.brand-org{font-size:12px;color:var(--brand-muted);letter-spacing:.02em}
+.brand-sys{font-size:17px;font-weight:600}
+.brand-sys small{font-size:13px;font-weight:400;color:var(--brand-muted);margin-left:6px}
+.tb-right{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px}
+.tb-user{color:var(--brand-muted)}
+.tb-user b{color:var(--brand-ink);font-weight:500}
+.tb-btn{background:transparent;border:1px solid rgba(255,255,255,.28);color:var(--brand-ink);border-radius:4px;padding:4px 12px;cursor:pointer;font-size:13px}
+.tb-btn:hover{border-color:rgba(255,255,255,.6)}
+.sis-switch{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:4px;overflow:hidden}
+.sis-switch button{border:0;background:transparent;color:var(--brand-muted);padding:5px 16px;font-size:13px;font-weight:500;cursor:pointer}
+.sis-switch button+button{border-left:1px solid rgba(255,255,255,.28)}
+.sis-switch button[aria-pressed="true"]{background:var(--brand-ink);color:var(--brand)}
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.tabs a{display:block;padding:11px 14px 9px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.sisline{max-width:1240px;margin:0 auto;padding:14px 24px 0;color:var(--muted);font-size:13px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:16px 24px 48px;display:grid;gap:20px}
+.view{display:grid;gap:20px}
+.sub{color:var(--muted);font-size:13px}
 .num{font-variant-numeric:tabular-nums}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-/* busca */
-.search{display:grid;gap:10px}
-.search label{font-weight:600}
-.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
-.results{display:grid;gap:8px;max-height:460px;overflow:auto}
-.res{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.res .nm{font-weight:600}
-.res .meta{grid-column:1/-1;font-size:13.5px;color:var(--muted);display:grid;gap:2px}
-.res .meta b{color:var(--ink);font-weight:600}
-.hint{font-size:13.5px;color:var(--muted)}
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
-.tile .k{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
-.tile .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.tile .d{font-size:12.5px;color:var(--muted)}
-.tile.ok .v{color:var(--ok)} .tile.bad .v{color:var(--bad)} .tile.warn .v{color:var(--warn)} .tile.acc .v{color:var(--accent)}
-.sectionhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-/* tabela */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.sectionhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.mut{color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* indicadores: faixa única dividida */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.tile{padding:12px 16px;display:grid;gap:2px;align-content:start;border-right:1px solid var(--line)}
+.tile:last-child{border-right:0}
+.tile .k{font-size:12px;color:var(--muted);font-weight:500}
+.tile .v{font-size:24px;font-weight:600;line-height:1.2}
+.tile .d{font-size:12px;color:var(--muted)}
+.tile.bad .v{color:var(--bad)} .tile.warn .v{color:var(--warn)} .tile.ok .v,.tile.acc .v{color:var(--ink)}
+.card .tiles{border-radius:4px}
+
+/* tabelas */
 .tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--head);font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line-strong)}
+tbody th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface)}
+td.n,th.n{text-align:right;white-space:nowrap}
 tr.click{cursor:pointer}
 tr.click:hover td{background:var(--accent-soft)}
-tr.click td:first-child a{font-weight:600;text-decoration:none}
-tfoot td{font-weight:700;border-bottom:none}
-.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--gray-soft);min-width:110px}
+tfoot td{font-weight:600;border-top:1px solid var(--line-strong);border-bottom:none}
+.bar{display:flex;height:6px;border-radius:2px;overflow:hidden;background:var(--gray-soft);min-width:100px;margin-top:6px}
 .bar span{display:block;height:100%}
-.bar .o{background:var(--ok)} .bar .x{background:var(--bad)}
-.bar.wide{height:12px}
+.bar .o{background:var(--accent)} .bar .x{background:var(--bad)}
+.bar.wide{height:8px;margin-top:5px}
 .bar .e{background:var(--s-ef)} .bar .cm{background:var(--s-cm)} .bar .ct{background:var(--s-ct)} .bar .ot{background:var(--s-ot)}
-.excs{display:grid;gap:8px}
-details.exc{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;background:var(--bg)}
-details.exc.vag{border-left-color:var(--ok)}
-details.exc summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-details.exc summary .sn{font-weight:600}
-details.exc summary .chips{display:flex;flex-wrap:wrap;gap:6px}
-.excbody{padding:4px 14px 14px;display:grid;gap:14px}
-.grp{display:grid;gap:6px}
-.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
-.pl{display:grid;font-size:13.5px;line-height:1.35;padding:3px 0}
-.pl a{font-weight:600;text-decoration:none}
-.pl a:hover{text-decoration:underline}
-.mut{color:var(--muted)}
-.two{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-/* chips */
-.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+
+/* listas expansíveis por secretaria */
+.excs{display:grid;border:1px solid var(--line);border-radius:4px}
+details.exc{border-bottom:1px solid var(--line);background:var(--surface)}
+details.exc:last-child{border-bottom:0}
+details.exc summary{cursor:pointer;padding:9px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+details.exc summary:hover{background:var(--head)}
+details.exc summary .sn{font-weight:500}
+details.exc summary .chips{display:flex;flex-wrap:wrap;gap:6px}
+details.exc[open] summary{background:var(--head);border-bottom:1px solid var(--line)}
+.excbody{padding:10px 14px 14px;display:grid;gap:12px}
+.grp{display:grid;gap:6px}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 16px}
+.pl{display:grid;font-size:13px;line-height:1.35;padding:3px 0}
+.pl a{font-weight:500}
+.two{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+
+/* etiquetas */
+.chip{display:inline-block;font-size:11.5px;font-weight:500;padding:1px 7px;border-radius:3px;white-space:nowrap;border:1px solid transparent}
 .c-ok{background:var(--ok-soft);color:var(--ok)} .c-vago{background:var(--gray-soft);color:var(--muted)}
 .c-parc{background:var(--warn-soft);color:var(--warn)} .c-exc{background:var(--bad-soft);color:var(--bad)}
 .c-prov{background:var(--warn-soft);color:var(--warn)} .c-nao{background:var(--bad-soft);color:var(--bad)}
-.c-v{background:var(--accent-soft);color:var(--accent)}
+.c-v{background:var(--gray-soft);color:var(--ink)}
+
 /* detalhe */
 .detail{display:grid;gap:16px}
-.back{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;justify-self:start;background:var(--surface)}
-.back:hover{border-color:var(--accent)}
+.crumb{font-size:13px;color:var(--muted)}
+.back{background:none;border:0;padding:0;cursor:pointer;color:var(--accent);font-size:13px;justify-self:start}
+.back:hover{text-decoration:underline}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg button{border:1px solid var(--line);background:var(--surface);padding:6px 12px;cursor:pointer}
-.seg button:first-child{border-radius:8px 0 0 8px}
-.seg button:last-child{border-radius:0 8px 8px 0}
+.seg{display:inline-flex}
+.seg button{border:1px solid var(--line-strong);background:var(--surface);padding:4px 12px;cursor:pointer;font-size:13px}
+.seg button:first-child{border-radius:4px 0 0 4px}
+.seg button:last-child{border-radius:0 4px 4px 0}
 .seg button+button{border-left:none}
-.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.occ{display:grid;gap:3px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.occ{display:grid;gap:3px;font-size:13px}
 .occ .o{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
-.occ .mut{color:var(--muted)}
-.note{font-size:13px;color:var(--muted)}
-.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.callout{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--warn-soft);padding:9px 12px;border-radius:4px;font-size:13.5px}
 .callout.bad{border-left-color:var(--bad);background:var(--bad-soft)}
-.list{display:grid;gap:8px}
-.list .it{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;display:grid;gap:2px}
-.notes{display:grid;gap:8px;font-size:14px}
-.notes li{max-width:80ch}
-footer{font-size:12.5px;color:var(--muted)}
-[hidden]{display:none!important}
-.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.btn.small{padding:3px 10px;font-size:12.5px;font-weight:500}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.list{display:grid;border:1px solid var(--line);border-radius:4px}
+.list .it{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;display:grid;gap:2px}
+.list .it:last-child{border-bottom:0}
+.notes{display:grid;gap:6px;font-size:13px;margin:0;padding-left:18px;color:var(--ink)}
+.notes li{max-width:95ch}
+
+/* busca */
+.search{display:grid;gap:10px}
+.search label{font-weight:600}
+.search input{font-size:15px}
+.results{display:grid;border:1px solid var(--line);border-radius:4px}
+.results:empty{display:none}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res .nm{font-weight:600}
+.res .meta{grid-column:1/-1;font-size:13px;color:var(--muted);display:grid;gap:1px}
+.res .meta b{color:var(--ink);font-weight:500}
+.hint{font-size:13px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--head)}
+
+/* formulários e botões */
+.btn{display:inline-block;border:1px solid var(--line-strong);background:var(--surface);border-radius:4px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:13.5px;line-height:1.4}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:2px 10px;font-size:12.5px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.login{max-width:420px;width:100%;justify-self:center}
-.loginform,.userform{display:grid;gap:8px}
-.userform{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end}
-.userform label{display:block;font-size:13px;font-weight:600}
-input:not([type=file]),select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+input:not([type=file]):not([type=checkbox]):not([type=radio]),select{padding:7px 10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);width:100%}
 select{width:auto;max-width:100%}
+.vh{position:absolute;width:1px;height:1px;opacity:0}
+.err{color:var(--bad);font-size:13px;min-height:1.2em}
 .neg{color:var(--bad);font-weight:600}
 .info{color:var(--warn);font-weight:700;cursor:help}
-.err{color:var(--bad);font-size:14px;min-height:1.2em}
-.userbar{display:flex;justify-content:flex-end;align-items:center;gap:10px}
-.vh{position:absolute;width:1px;height:1px;opacity:0}
-pre.ex{margin:0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:13px;overflow-x:auto}
-.txtopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-.txtopt{display:grid;gap:8px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.txtopt pre.ex{background:var(--surface)}
-.mv{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
-.codes{max-height:420px;overflow:auto}
-.codes tr.ugrp td{background:var(--bg);padding-top:12px}
-code{font-size:12.5px}
-.novasec{display:grid;gap:12px;padding:16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft)}
-.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.ns-grid label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-.ns-grid select{width:100%}
-.btn.danger{background:var(--bad);border-color:var(--bad);color:var(--surface)}
-.gerir{border-color:var(--accent);display:grid;gap:14px}
-.acoes{display:flex;flex-wrap:wrap;gap:8px}
-.acoes button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px}
-.acoes button:hover{border-color:var(--accent)}
-.acoes button.acao-del{color:var(--bad);border-color:var(--bad)}
-.acoes button.acao-del[aria-selected="true"]{background:var(--bad);color:var(--surface)}
-.acoes button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.login{max-width:380px;width:100%;justify-self:center;margin-top:40px;padding:24px}
+.login h2{margin-bottom:12px}
+.loginform,.userform{display:grid;gap:8px}
+.loginform label{font-size:13px;font-weight:500}
+.loginform .btn{margin-top:6px}
+.userform{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end}
+.userform label{display:block;font-size:12.5px;font-weight:500}
+.gerir{display:grid;gap:14px}
+.acoes{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:0}
+.acoes button{border:0;border-bottom:2px solid transparent;background:none;padding:7px 12px;cursor:pointer;font-weight:500;font-size:13.5px;color:var(--muted);margin-bottom:-1px}
+.acoes button:hover{color:var(--ink)}
+.acoes button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.acoes button.acao-del{color:var(--bad)}
+.acoes button.acao-del[aria-selected="true"]{border-bottom-color:var(--bad)}
 .gform{display:grid;gap:12px}
 .g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
 .g-sub{display:contents}
 .g-sub[hidden]{display:none!important}
 .fld{display:grid;gap:4px}
-.fld label{font-size:13px;font-weight:600}
+.fld label{font-size:12.5px;font-weight:500}
 .fld select{width:100%}
-.g-lista{display:grid;gap:6px;max-height:320px;overflow:auto}
-.g-op{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px}
+.g-lista{display:grid;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.g-lista:empty{display:none}
+.g-lista > .note{padding:8px 12px}
+.g-op{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.g-op:last-child{border-bottom:0}
+.g-op:hover{background:var(--head)}
 .g-op input{width:auto;margin-top:3px}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
-.sisbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.sis-switch{display:inline-flex;border:1px solid var(--accent);border-radius:10px;overflow:hidden}
-.sis-switch button{border:0;background:var(--surface);padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer;color:var(--accent)}
-.sis-switch button+button{border-left:1px solid var(--accent)}
-.sis-switch button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-details.imp-sec{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
-details.imp-sec summary{cursor:pointer;font-weight:700}
-details.imp-sec[open] summary{margin-bottom:10px}
+details.imp-sec{border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+details.imp-sec summary{cursor:pointer;font-weight:600;padding:8px 12px;background:var(--head)}
+details.imp-sec[open] summary{border-bottom:1px solid var(--line)}
+details.imp-sec > :not(summary){margin:10px 12px}
 .imp-sel{max-width:340px;width:100%}
-details.users summary{cursor:pointer;font-weight:600}
-@media (max-width:640px){ h1{font-size:23px} .tile .v{font-size:24px} .hide-sm{display:none} }
+details.users summary,details.fold summary{cursor:pointer;font-weight:600}
+.mv{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.codes{max-height:420px;overflow:auto}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:var(--muted)}
+@media (max-width:640px){ .tb-inner,.tabs-inner,.wrap,.sisline,footer{padding-left:16px;padding-right:16px} .tile{border-right:0;border-bottom:1px solid var(--line)} .hide-sm{display:none} }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="tb-inner">
+    <div class="brand"><span class="brand-org">Prefeitura Municipal de Cacimba de Dentro · Paraíba</span><span class="brand-sys">Organograma Municipal de Secretarias e Cargos<small>Lei nº 230/2026</small></span></div>
+    <div class="tb-right" id="tb-right" hidden>
+      <div class="sis-switch" role="group" aria-label="Sistema">
+        <button type="button" data-sis="pref" aria-pressed="true">Prefeitura</button>
+        <button type="button" data-sis="saude" aria-pressed="false">Saúde</button>
+      </div>
+      <span class="tb-user">Usuário <b id="who"></b></span>
+      <button type="button" class="tb-btn" id="logout">Sair</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" hidden aria-label="Seções"><div class="tabs-inner">
+    <a href="#painel" data-tab="painel">Painel</a>
+    <a href="#secretarias" data-tab="secretarias">Secretarias</a>
+    <a href="#servidores" data-tab="servidores">Servidores</a>
+    <a href="#movimentacoes" data-tab="movimentacoes">Movimentações</a>
+    <a href="#admin" data-tab="admin">Administração</a>
+  </div></nav>
+</header>
+<div class="sisline" id="sis-sub" hidden></div>
 <div class="wrap">
-  <header>
-    <h1>Organograma Municipal de Secretarias e Cargos (Lei nº 230/2026)</h1>
-    <div class="sub">Prefeitura Municipal de Cacimba de Dentro/PB</div>
-  </header>
-
   <section class="card login" id="login-card" aria-labelledby="h-login">
-    <h2 id="h-login">Acesso restrito</h2>
+    <h2 id="h-login">Acesso ao sistema</h2>
     <form id="login-form" class="loginform">
-      <label for="login">Login</label><input id="login" autocomplete="username" required>
+      <label for="login">Usuário</label><input id="login" autocomplete="username" required>
       <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
       <button type="submit" class="btn primary" id="login-btn">Entrar</button>
       <div id="login-msg" class="err" role="alert"></div>
     </form>
   </section>
 
-  <div id="app" hidden style="display:grid;gap:22px">
-  <div class="sisbar">
-    <div class="sis-switch" role="group" aria-label="Escolher sistema">
-      <button type="button" data-sis="pref" aria-pressed="true">Prefeitura</button>
-      <button type="button" data-sis="saude" aria-pressed="false">Saúde</button>
-    </div>
-    <span class="sub" id="sis-sub"></span>
-  </div>
-  <div class="userbar"><button type="button" class="btn primary" id="gerir-btn" aria-expanded="false" aria-controls="gerir">Gerenciar estrutura</button><span class="note">Conectado como <b id="who"></b></span><button type="button" class="btn small" id="logout">Sair</button></div>
-  <section class="card gerir" id="gerir" hidden aria-labelledby="h-gerir">
-    <div class="sectionhead"><h2 id="h-gerir">Gerenciar estrutura</h2><button type="button" class="btn small" id="gerir-fechar">Fechar</button></div>
-    <div class="acoes" role="tablist" aria-label="Escolha o que fazer">
-      <button type="button" role="tab" data-acao="secretaria">Criar secretaria</button>
-      <button type="button" role="tab" data-acao="cargo">Criar cargo</button>
-      <button type="button" role="tab" data-acao="valor">Alterar valor de cargo</button>
-      <button type="button" role="tab" data-acao="nomear">Nomear ou contratar</button>
-      <button type="button" role="tab" data-acao="remanejar">Remanejar</button>
-      <button type="button" role="tab" data-acao="exonerar">Exonerar</button>
-      <button type="button" role="tab" data-acao="renomear">Renomear secretaria</button>
-      <button type="button" role="tab" data-acao="excluir" class="acao-del">Excluir</button>
+  <div id="app" hidden class="view">
+    <section class="card search" id="view-servidores" hidden aria-labelledby="lbl-busca">
+      <label id="lbl-busca" for="q">Consulta de servidor</label>
+      <input id="q" type="search" placeholder="Nome ou matrícula" autocomplete="off">
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+
+    <div id="view-admin" class="view" hidden>
+      <section class="card gerir" id="gerir" aria-labelledby="h-gerir">
+        <h2 id="h-gerir">Operações de estrutura e pessoal</h2>
+        <div class="acoes" role="tablist" aria-label="Operações">
+      <button type="button" role="tab" data-acao="secretaria">Nova secretaria</button>
+      <button type="button" role="tab" data-acao="cargo">Novo cargo</button>
+      <button type="button" role="tab" data-acao="valor">Valor de cargo</button>
+      <button type="button" role="tab" data-acao="nomear">Nomeação</button>
+      <button type="button" role="tab" data-acao="remanejar">Remanejamento</button>
+      <button type="button" role="tab" data-acao="exonerar">Exoneração</button>
+      <button type="button" role="tab" data-acao="renomear">Renomeação</button>
+      <button type="button" role="tab" data-acao="excluir" class="acao-del">Exclusão</button>
     </div>
     <form id="g-form" class="gform" novalidate></form>
     <div id="g-msg" role="status"></div>
-  </section>
-  <section class="card search" aria-labelledby="lbl-busca">
-    <label id="lbl-busca" for="q">Consultar servidor pelo nome ou matrícula</label>
-    <input id="q" type="search" placeholder="Digite parte do nome ou a matrícula, ex.: maria jose ou 0065448" autocomplete="off">
-    <div id="results" class="results" aria-live="polite"></div>
-  </section>
+      </section>
 
-  <section class="card" style="display:grid;gap:14px" aria-labelledby="h-tools">
-    <h2 id="h-tools">Atualizar pela folha (PDF)</h2>
-    <p class="note" style="margin:0">Envie o PDF da <b>Relação de Funcionários</b> do sistema <b id="imp-sis"></b>, o mesmo modelo gerado pela folha de pagamento. O sistema compara o PDF com os dados atuais pela matrícula e mostra antes de aplicar: quem entrou, quem mudou de cargo ou lotação e quem não consta mais. Nada muda até você clicar em Aplicar.</p>
-    <div class="toolbar"><label for="imp-file" class="btn primary" id="imp-label">Escolher PDF da folha</label><input id="imp-file" type="file" accept="application/pdf,.pdf" class="vh"><span class="note" id="imp-ult"></span></div>
-    <div id="imp-preview" style="display:grid;gap:12px"></div>
-    <div id="save-state"></div>
-    <details class="users"><summary>Usuários e senhas</summary>
-      <div style="display:grid;gap:10px;padding-top:10px">
+      <section class="card" style="display:grid;gap:12px" aria-labelledby="h-tools">
+        <div class="sectionhead"><h2 id="h-tools">Importação da folha de pagamento</h2><span class="note" id="imp-ult"></span></div>
+        <p class="note" style="margin:0">PDF da Relação de Funcionários do sistema <b id="imp-sis"></b>. Os registros são comparados pela matrícula; nada é gravado antes da confirmação.</p>
+        <div class="toolbar"><label for="imp-file" class="btn primary" id="imp-label">Selecionar PDF</label><input id="imp-file" type="file" accept="application/pdf,.pdf" class="vh"></div>
+        <div id="imp-preview" style="display:grid;gap:12px"></div>
+      </section>
+
+      <section class="card" style="display:grid;gap:10px" aria-labelledby="h-pub">
+        <h2 id="h-pub">Publicação</h2>
+        <div id="save-state"></div>
+      </section>
+
+      <section class="card" style="display:grid;gap:10px" aria-labelledby="h-users">
+        <h2 id="h-users">Usuários</h2>
         <div id="user-list" class="toolbar"></div>
         <form id="user-form" class="userform">
-          <div><label for="nu-login">Login</label><input id="nu-login" autocomplete="off" required></div>
+          <div><label for="nu-login">Usuário</label><input id="nu-login" autocomplete="off" required></div>
           <div><label for="nu-senha">Nova senha</label><input id="nu-senha" type="password" autocomplete="new-password" required></div>
           <div><label for="nu-senha2">Confirmar senha</label><input id="nu-senha2" type="password" autocomplete="new-password" required></div>
           <button type="submit" class="btn primary">Criar usuário ou trocar senha</button>
         </form>
         <div id="user-msg" class="note"></div>
-        <p class="note" style="margin:0">Para trocar a sua própria senha, digite o seu login com a senha nova. As senhas não ficam gravadas em lugar nenhum: o usuarios.json guarda só a chave dos dados cifrada com cada senha.</p>
-      </div></details>
-  </section>
+        <p class="note" style="margin:0">Para trocar a própria senha, informe o seu usuário com a nova senha. As senhas não são armazenadas: o usuarios.json guarda apenas a chave dos dados, cifrada com cada senha.</p>
+      </section>
 
-  <main id="main"></main>
+      <section class="card" aria-labelledby="h-notas">
+        <details class="fold"><summary id="h-notas">Notas metodológicas</summary><div id="notas" style="margin-top:10px"></div></details>
+      </section>
+    </div>
+
+    <main id="main" class="view"></main>
   </div>
-
-  <footer>Os dados ficam cifrados (AES-256) no arquivo dados.enc e só abrem com login e senha válidos. CPF, PIS e data de nascimento não foram incluídos.</footer>
 </div>
+<footer>Dados armazenados com criptografia AES-256 no arquivo dados.enc. CPF, PIS e data de nascimento não constam no sistema.</footer>
 
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -292,96 +351,102 @@ function personCard(p){
 }
 function doSearch(){
   const t = norm(q.value).trim().split(/\s+/).filter(Boolean);
-  if (!t.length){ out.innerHTML = `<div class="hint">${fmt(D.pessoas.filter(p => !p.ex).length)} vínculos ativos no sistema ${SIS_NOME[SIS]}. A busca ignora acentos e aceita partes do nome em qualquer ordem, ou a matrícula.</div>`; return; }
+  if (!t.length){ out.innerHTML = `<div class="hint">${fmt(D.pessoas.filter(p => !p.ex).length)} vínculos ativos. Pesquise por nome, sem necessidade de acentos, ou pela matrícula.</div>`; return; }
   const qm = q.value.trim();
   const hits = /^\d{2,}$/.test(qm) ? D.pessoas.filter(p => p.m.includes(qm) || p.m === qm.padStart(7, '0'))
              : IDX.filter(([n]) => t.every(w => n.includes(w))).map(x => x[1]);
-  if (!hits.length){ out.innerHTML = `<div class="hint">Nenhum servidor encontrado com “${esc(q.value)}”. Confira a grafia ou digite só o primeiro nome.</div>`; return; }
-  out.innerHTML = `<div class="hint">${hits.length} resultado${hits.length>1?'s':''}${hits.length>60?' (mostrando os 60 primeiros; refine a busca)':''}</div>` + hits.slice(0,60).map(personCard).join('');
+  if (!hits.length){ out.innerHTML = `<div class="hint">Nenhum servidor encontrado para “${esc(q.value)}”.</div>`; return; }
+  out.innerHTML = `<div class="hint">${hits.length} resultado${hits.length>1?'s':''}${hits.length>60?' (exibindo os 60 primeiros)':''}</div>` + hits.slice(0,60).map(personCard).join('');
 }
 q.addEventListener('input', doSearch);
 
 /* ---------- Painel ---------- */
 const main = document.getElementById('main');
-function overview(){
-  const V = D.vinculos, tot = Object.values(V).reduce((a,b)=>a+b,0);
-  const pessoasDist = new Set(D.pessoas.filter(p => !p.ex).map(p => p.n)).size;
-  const T = D.unidades.reduce((a,u)=>{['previstos','ocupados','vagas','excedentes','n_nao','comissionados_folha'].forEach(k=>a[k]=(a[k]||0)+u[k]);return a;},{});
-  const groups = [...new Set(D.unidades.map(u=>u.grupo))];
-  let rows = '';
-  groups.forEach(g => {
-    rows += `<tr><th colspan="7" style="padding-top:16px">${esc(g)}</th></tr>`;
-    D.unidades.filter(u=>u.grupo===g).forEach(u => {
-      const w = Math.max(u.previstos, 1);
-      rows += `<tr class="click" data-u="${u.id}" tabindex="0">
-        <td><a href="#sec-${u.id}">${esc(u.nome)}</a></td>
-        <td class="n">${u.previstos}</td><td class="n">${u.ocupados}</td><td class="n">${u.vagas}</td>
-        <td class="n">${u.excedentes || '–'}</td><td class="n">${u.n_nao || '–'}</td>
-        <td class="hide-sm"><div class="bar" title="${u.ocupados} de ${u.previstos} cargos ocupados"><span class="o" style="width:${u.ocupados/w*100}%"></span></div></td></tr>`;
-    });
-  });
-  const MET = metrics();
-  main.innerHTML = `
-  <div style="display:grid;gap:22px">
-  <section style="display:grid;gap:12px" aria-labelledby="h-vin">
-    <div class="sectionhead"><h2 id="h-vin">Servidores na folha por vínculo</h2><span class="sub">${fmt(tot)} vínculos · ${fmt(pessoasDist)} pessoas (há quem tenha mais de uma matrícula)</span></div>
-    <div class="tiles">
-      <div class="tile acc"><span class="k">Efetivos</span><span class="v">${fmt(V.Efetivo||0)}</span></div>
-      <div class="tile acc"><span class="k">Comissionados</span><span class="v">${fmt(V.Comissionado||0)}</span></div>
-      <div class="tile acc"><span class="k">Contratados</span><span class="v">${fmt(V.Contratado||0)}</span></div>
-      ${V.Outros ? `<div class="tile"><span class="k">Outros</span><span class="v">${fmt(V.Outros)}</span><span class="d">Prefeito e vice, conselheiros tutelares, pensionistas</span></div>` : ''}
-    </div>
-  </section>
-
-  <section style="display:grid;gap:12px" aria-labelledby="h-lei">
-    <div class="sectionhead"><h2 id="h-lei">${SIS === 'saude' ? 'Cargos: estrutura × folha' : 'Cargos comissionados: lei × folha'}</h2><span class="sub">${T.comissionados_folha} servidores ligados a cargos, comparados com os ${T.previstos} cargos previstos</span></div>
-    <div class="tiles">
-      <div class="tile"><span class="k">Previstos na lei</span><span class="v">${T.previstos}</span><span class="d">${SIS === 'saude' ? 'Secretaria de Saúde (Lei 230/2026) e Hospital (Lei 147/2023)' : 'Anexo I da Lei 230/2026 e assessorias do art. 28 (Educação)'}${D.unidades.reduce((a, u) => a + u.cargos.filter(c => /criado/.test(c.nota || '')).reduce((b, c) => b + c.qtd, 0), 0) ? ', mais os cargos criados no sistema' : ''}</span></div>
-      <div class="tile ok"><span class="k">Ocupados</span><span class="v">${T.ocupados}</span><span class="d">dentro da quantidade da lei</span></div>
-      <div class="tile warn"><span class="k">Vagos</span><span class="v">${T.vagas}</span><span class="d">faltam preencher</span></div>
-      <div class="tile bad"><span class="k">Excedentes</span><span class="v">${T.excedentes}</span><span class="d">acima da quantidade do cargo</span></div>
-      <div class="tile bad"><span class="k">Sem correspondência</span><span class="v">${T.n_nao}</span><span class="d">cargo da folha não existe na lei</span></div>
-    </div>
-  </section>
-
-  <section class="card" style="display:grid;gap:12px" aria-labelledby="h-tab">
-    <div class="sectionhead"><h2 id="h-tab">Secretarias e órgãos</h2><div class="toolbar"><span class="sub">Clique numa linha para ver cargo por cargo</span><button type="button" class="btn primary" data-gerir="secretaria">+ Nova secretaria</button></div></div>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>Órgão</th><th class="n">Previstos</th><th class="n">Ocupados</th><th class="n">Vagos</th><th class="n">Excedentes</th><th class="n">Sem corresp.</th><th class="hide-sm">Preenchimento</th></tr></thead>
-      <tbody>${rows}</tbody>
-      <tfoot><tr><td>Total</td><td class="n">${T.previstos}</td><td class="n">${T.ocupados}</td><td class="n">${T.vagas}</td><td class="n">${T.excedentes}</td><td class="n">${T.n_nao}</td><td class="hide-sm"></td></tr></tfoot>
-    </table></div>
-    <div class="legend"><span><i style="background:var(--ok)"></i>cargos ocupados dentro da quantidade da lei</span><span><i style="background:var(--gray-soft);border:1px solid var(--line)"></i>vagos</span></div>
-  </section>
-
-  ${MET}
-  ${SIS === 'saude' ? saudeSection() : ''}
-
-  ${historico()}
-  <section class="card" style="display:grid;gap:10px" aria-labelledby="h-crit">
-    <h2 id="h-crit">Como o cruzamento foi feito</h2>
-    <ul class="notes">
-      <li>A quantidade de cada cargo vem do Anexo II da lei, conferida com o Anexo I: os totais por símbolo batem (283 cargos).</li>
-      <li>O Hospital Municipal Luiz Olegário da Silva tem seus cargos na Lei 147/2023 (o art. 31 da Lei 230/2026 a mantém): 9 cargos, 1 de cada, identificados pelo vencimento em vez de símbolo. Na folha, os ocupantes estão lotados em Saúde Comissionados.</li>
-      <li>O art. 28, §1º prevê 2 assessorias de cada nível (I, II e III) na Educação, mas elas não aparecem nos Anexos I e II. Elas foram incluídas aqui e estão marcadas.</li>
-      <li>Cada comissionado foi ligado a um cargo da lei pelo nome do cargo e pela lotação na folha. Assessores I, II e III (CC-6, CC-7 e CC-8) contam nas assessorias do mesmo nível da secretaria em que estão lotados.</li>
-      <li><b>Excedente</b>: o cargo existe na lei, mas há mais ocupantes do que a quantidade prevista. A página não escolhe quem fica; mostra todos os ocupantes.</li>
-      <li><b>Sem correspondência</b>: o cargo da folha não existe na lei para aquela secretaria (por exemplo, “Coordenador(a)” sem especificação, ou Assessor II/III no Gabinete, que só prevê Assessoria Nível I).</li>
-      <li><b>Equivalência provável</b>: nomes diferentes que parecem ser o mesmo cargo (ex.: “Diretor de Controle Interno” → Diretoria de Controle e Auditoria). Vale conferir.</li>
-      <li>Os comissionados da Saúde vêm da folha do Fundo Municipal de Saúde. Nela, assessores usam símbolos antigos (CC-2, CC-3) e foram ligados pelo nível (I, II, III).</li>
-      <li>O vínculo vem da lotação da folha: “efetivo” → efetivo; “contratados”/“contratos”, programas (PSB, Criança Feliz, PSF, NASF, PEVA, dentistas) , plantonistas e SAMU → contratado; lotações de comissionados → comissionado.</li>
-      <li><b>Vencimentos</b>: valores do Anexo I da Lei 230/2026 por símbolo e do Anexo I da Lei 147/2023 para o Hospital. Secretários, adjuntos e procuradores têm subsídio fixado pela Lei 171/2024 (nota * do Anexo I); o valor do Anexo I foi usado como referência. Assessor nível III e Junta do Serviço Militar recebem o salário mínimo vigente (${brl(SALARIO_MINIMO)} em 2026).</li>
-      <li><b>Nível equivalente</b> (na lista de excedidos): para quem está sem correspondência, o nível foi estimado pelo cargo da folha. Assessor I, II e III → CC-6, CC-7 e CC-8; coordenador → CC-4; diretor → CC-3.</li>
-    </ul>
-  </section>
-  </div>`;
-  main.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); q.value = a.dataset.q; doSearch(); q.scrollIntoView({behavior:'smooth', block:'start'}); }));
+function totaisView(){
+  return D.unidades.reduce((a,u)=>{['previstos','ocupados','vagas','excedentes','n_nao','comissionados_folha'].forEach(k=>a[k]=(a[k]||0)+u[k]);return a;},{});
+}
+function ligarLinks(){
+  main.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); q.value = a.dataset.q; location.hash = 'servidores'; doSearch(); }));
   main.querySelectorAll('[data-gerir]').forEach(b => b.addEventListener('click', () => abrirGerir(b.dataset.gerir)));
   main.querySelectorAll('tr.click').forEach(tr => {
     const go = () => location.hash = 'sec-' + tr.dataset.u;
     tr.addEventListener('click', e => { if (e.target.tagName !== 'A') go(); });
     tr.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   });
+}
+function painel(){
+  const V = D.vinculos, tot = Object.values(V).reduce((a,b)=>a+b,0);
+  const pessoasDist = new Set(D.pessoas.filter(p => !p.ex).map(p => p.n)).size;
+  const T = totaisView(), M = metrics();
+  const criados = D.unidades.reduce((a, u) => a + u.cargos.filter(c => /criado/.test(c.nota || '')).reduce((b, c) => b + c.qtd, 0), 0);
+  main.innerHTML = `
+  <section style="display:grid;gap:10px" aria-labelledby="h-vin">
+    <div class="sectionhead"><h2 id="h-vin">Vínculos</h2><span class="sub">${fmt(tot)} vínculos ativos · ${fmt(pessoasDist)} pessoas</span></div>
+    <div class="tiles">
+      <div class="tile"><span class="k">Efetivos</span><span class="v">${fmt(V.Efetivo||0)}</span><span class="d">${pct(V.Efetivo||0, tot)}</span></div>
+      <div class="tile"><span class="k">Comissionados</span><span class="v">${fmt(V.Comissionado||0)}</span><span class="d">${pct(V.Comissionado||0, tot)}</span></div>
+      <div class="tile"><span class="k">Contratados</span><span class="v">${fmt(V.Contratado||0)}</span><span class="d">${pct(V.Contratado||0, tot)}</span></div>
+      ${V.Outros ? `<div class="tile"><span class="k">Outros</span><span class="v">${fmt(V.Outros)}</span><span class="d">Prefeito, vice, conselheiros tutelares e pensionistas</span></div>` : ''}
+      <div class="tile"><span class="k">Efetivos por comissionado</span><span class="v">${V.Comissionado ? ((V.Efetivo||0)/V.Comissionado).toLocaleString('pt-BR',{maximumFractionDigits:2}) : '–'}</span></div>
+    </div>
+  </section>
+
+  <section style="display:grid;gap:10px" aria-labelledby="h-lei">
+    <div class="sectionhead"><h2 id="h-lei">${SIS === 'saude' ? 'Quadro de cargos' : 'Quadro de cargos comissionados'}</h2><span class="sub">${SIS === 'saude' ? 'Lei 230/2026, Lei 147/2023 e lotações da folha' : 'Anexo I e art. 28 da Lei 230/2026'}${criados ? ' · inclui cargos criados no sistema' : ''}</span></div>
+    <div class="tiles">
+      <div class="tile"><span class="k">Previstos</span><span class="v">${T.previstos}</span></div>
+      <div class="tile"><span class="k">Ocupados</span><span class="v">${T.ocupados}</span><span class="d">${pct(T.ocupados, T.previstos)} do quadro</span></div>
+      <div class="tile warn"><span class="k">Vagos</span><span class="v">${T.vagas}</span></div>
+      <div class="tile bad"><span class="k">Excedentes</span><span class="v">${T.excedentes}</span><span class="d">acima da quantidade legal</span></div>
+      <div class="tile bad"><span class="k">Sem correspondência</span><span class="v">${T.n_nao}</span><span class="d">cargo inexistente na lei</span></div>
+    </div>
+  </section>
+
+  ${SIS === 'saude' ? saudeSection() : M.comp}`;
+  ligarLinks();
+}
+function secretariasView(){
+  const T = totaisView(), M = metrics();
+  const groups = [...new Set(D.unidades.map(u=>u.grupo))];
+  let rows = '';
+  groups.forEach(g => {
+    rows += `<tr><th colspan="7">${esc(g)}</th></tr>`;
+    D.unidades.filter(u=>u.grupo===g).forEach(u => {
+      const w = Math.max(u.previstos, 1);
+      rows += `<tr class="click" data-u="${u.id}" tabindex="0">
+        <td><a href="#sec-${u.id}">${esc(u.nome)}</a></td>
+        <td class="n">${u.previstos}</td><td class="n">${u.ocupados}</td><td class="n">${u.vagas}</td>
+        <td class="n">${u.excedentes ? `<span class="neg">${u.excedentes}</span>` : '–'}</td><td class="n">${u.n_nao ? `<span class="neg">${u.n_nao}</span>` : '–'}</td>
+        <td class="hide-sm" style="width:160px"><div class="bar" title="${u.ocupados} de ${u.previstos} cargos ocupados"><span class="o" style="width:${u.ocupados/w*100}%"></span></div></td></tr>`;
+    });
+  });
+  main.innerHTML = `
+  <section class="card" style="display:grid;gap:12px" aria-labelledby="h-tab">
+    <div class="sectionhead"><h2 id="h-tab">Secretarias e órgãos</h2><button type="button" class="btn" data-gerir="secretaria">Nova secretaria</button></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Órgão</th><th class="n">Previstos</th><th class="n">Ocupados</th><th class="n">Vagos</th><th class="n">Excedentes</th><th class="n">Sem corresp.</th><th class="hide-sm">Ocupação</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td>Total</td><td class="n">${T.previstos}</td><td class="n">${T.ocupados}</td><td class="n">${T.vagas}</td><td class="n">${T.excedentes}</td><td class="n">${T.n_nao}</td><td class="hide-sm"></td></tr></tfoot>
+    </table></div>
+  </section>
+  ${M.exc}
+  ${M.vag}`;
+  ligarLinks();
+}
+function renderNotas(){
+  document.getElementById('notas').innerHTML = `<ul class="notes">
+    <li><b>Quantidades.</b> Anexo II da Lei 230/2026, conferido com os totais por símbolo do Anexo I (283 cargos).</li>
+    <li><b>Hospital Municipal Luiz Olegário da Silva.</b> Nove cargos da Lei 147/2023, mantida pelo art. 31 da Lei 230/2026, identificados pelo vencimento.</li>
+    <li><b>Educação.</b> O art. 28, §1º, prevê duas assessorias de cada nível (I, II e III) que não constam dos Anexos I e II; foram incluídas e estão sinalizadas.</li>
+    <li><b>Enquadramento.</b> Cada comissionado foi associado a um cargo pelo nome do cargo e pela lotação na folha. Assessores I, II e III (CC-6, CC-7 e CC-8) ocupam as assessorias do mesmo nível na secretaria de lotação.</li>
+    <li><b>Excedente.</b> Ocupantes acima da quantidade prevista para o cargo; todos os ocupantes são listados.</li>
+    <li><b>Sem correspondência.</b> Cargo da folha inexistente na lei para a secretaria, como “Coordenador(a)” sem especificação.</li>
+    <li><b>Equivalência provável.</b> Nomes distintos tratados como o mesmo cargo, por exemplo “Diretor de Controle Interno” e Diretoria de Controle e Auditoria. Requer conferência.</li>
+    <li><b>Saúde.</b> Comissionados da folha do Fundo Municipal de Saúde; assessores com símbolos antigos (CC-2, CC-3) foram associados pelo nível. As demais lotações da folha formam unidades de contratados e de efetivos.</li>
+    <li><b>Vínculo.</b> Definido pela lotação na folha: efetivos, contratos e programas (contratados) e comissionados.</li>
+    <li><b>Vencimentos.</b> Anexo I da Lei 230/2026, por símbolo, e Anexo I da Lei 147/2023. Os subsídios de secretários, adjuntos e procuradores são fixados pela Lei 171/2024 (nota * do Anexo I); o valor do Anexo I é usado como referência. Assessor nível III e Junta do Serviço Militar: salário mínimo (${brl(SALARIO_MINIMO)} em 2026).</li>
+    <li><b>Nível equivalente.</b> Para quem está sem correspondência, estimado pelo cargo da folha: assessor I, II e III correspondem a CC-6, CC-7 e CC-8; coordenador a CC-4; diretor a CC-3.</li>
+  </ul>`;
 }
 
 /* ---------- Métricas ---------- */
@@ -403,8 +468,7 @@ function metrics(){
     .sort((a,b) => sumV(b[1]) - sumV(a[1]));
   const secRows = bySec.map(([s,c]) => {
     const t = sumV(c), cmP = (c.Comissionado||0)/t;
-    const flag = cmP >= .5 ? '<span class="chip c-exc">maioria comissionada</span>' : '';
-    return `<tr><td>${esc(s)} ${flag}</td><td class="n">${t}</td><td class="n">${pct(c.Efetivo||0,t)}</td><td class="n">${pct(c.Comissionado||0,t)}</td><td class="n">${pct(c.Contratado||0,t)}</td><td class="hide-sm" style="min-width:180px">${stackBar(c)}</td></tr>`;
+    return `<tr><td>${esc(s)}</td><td class="n">${t}</td><td class="n">${pct(c.Efetivo||0,t)}</td><td class="n">${cmP >= .5 ? `<span class="neg">${pct(c.Comissionado||0,t)}</span>` : pct(c.Comissionado||0,t)}</td><td class="n">${pct(c.Contratado||0,t)}</td><td class="hide-sm" style="min-width:180px">${stackBar(c)}</td></tr>`;
   }).join('');
   // excedidos
   const exc = D.unidades.filter(u => u.excedentes || u.n_nao).sort((a,b) => (b.excedentes+b.n_nao) - (a.excedentes+a.n_nao));
@@ -412,14 +476,14 @@ function metrics(){
   const excCards = exc.map(u => {
     const cs = u.cargos.filter(c => c.exced > 0).map(c => {
       const ps = c.oc.map(m => P[m]).sort((a,b) => a.adm.split('/').reverse().join('').localeCompare(b.adm.split('/').reverse().join('')));
-      return `<div class="grp"><div class="gh"><b>${esc(c.nome)}</b> <span class="mut">(${esc(simbLabel(c))} · ${brl(c.valor)})</span> <span class="chip c-exc">${c.oc.length} ocupantes para ${c.qtd} vaga${c.qtd>1?'s':''} · ${c.exced} a realocar</span></div>
+      return `<div class="grp"><div class="gh"><b>${esc(c.nome)}</b> <span class="mut">${esc(simbLabel(c))} · ${vfmt(c.valor)} · ${c.oc.length} ocupantes para ${c.qtd} vaga${c.qtd>1?'s':''}</span> <span class="chip c-exc">${c.exced} a realocar</span></div>
         <div class="pls">${ps.map(p => personLine(p)).join('')}</div></div>`;
     }).join('');
     const ne = u.ne.length ? `<div class="grp"><div class="gh"><b>Sem correspondência na lei</b> <span class="chip c-nao">${u.ne.length} a realocar</span></div>
         <div class="pls">${u.ne.map(m => P[m]).map(p => personLine(p, p.sym && p.sym !== '?' ? ` · nível equiv. ${p.sym}` : '')).join('')}</div></div>` : '';
     return `<details class="exc"><summary><span class="sn">${esc(u.nome)}</span>
-        <span class="chips">${u.excedentes ? `<span class="chip c-exc">${u.excedentes} excedentes</span>` : ''}${u.n_nao ? `<span class="chip c-nao">${u.n_nao} sem correspondência</span>` : ''}<span class="chip c-vago">${u.vagas} vagas na própria secretaria</span></span></summary>
-        <div class="excbody">${cs}${ne}<a href="#sec-${u.id}">Ver ${esc(u.nome)} cargo por cargo →</a></div></details>`;
+        <span class="chips">${u.excedentes ? `<span class="chip c-exc">${u.excedentes} excedente${u.excedentes>1?'s':''}</span>` : ''}${u.n_nao ? `<span class="chip c-nao">${u.n_nao} sem correspondência</span>` : ''}<span class="chip c-vago">${u.vagas} vagas internas</span></span></summary>
+        <div class="excbody">${cs}${ne}<a href="#sec-${u.id}">Abrir secretaria</a></div></details>`;
   }).join('');
   // vagas disponíveis por secretaria
   const vag = D.unidades.filter(u => u.vagas > 0).sort((a,b) => b.vagas - a.vagas);
@@ -428,42 +492,29 @@ function metrics(){
     const cs = u.cargos.filter(c => c.vagas > 0);
     const rows = cs.map(c => `<div class="pl"><b>${esc(c.nome)}</b><span class="mut">${esc(simbLabel(c))} · ${vfmt(c.valor)} · ${c.vagas} vaga${c.vagas>1?'s':''}${c.oc.length?` (${c.oc.length} de ${c.qtd} ocupada${c.oc.length>1?'s':''})`:''}</span></div>`).join('');
     return `<details class="exc vag"><summary><span class="sn">${esc(u.nome)}</span>
-        <span class="chips"><span class="chip c-ok">${u.vagas} vaga${u.vagas>1?'s':''} em ${cs.length} cargo${cs.length>1?'s':''}</span>${(u.excedentes+u.n_nao)?`<span class="chip c-exc">${u.excedentes+u.n_nao} a realocar daqui</span>`:''}</span></summary>
-        <div class="excbody"><div class="pls">${rows}</div><a href="#sec-${u.id}">Ver ${esc(u.nome)} cargo por cargo →</a></div></details>`;
+        <span class="chips"><span class="chip c-ok">${u.vagas} vaga${u.vagas>1?'s':''} em ${cs.length} cargo${cs.length>1?'s':''}</span>${(u.excedentes+u.n_nao)?`<span class="chip c-exc">${u.excedentes+u.n_nao} a realocar</span>`:''}</span></summary>
+        <div class="excbody"><div class="pls">${rows}</div><a href="#sec-${u.id}">Abrir secretaria</a></div></details>`;
   }).join('');
-  return `
-  <section class="card" style="display:grid;gap:18px" aria-labelledby="h-met">
-    <div class="sectionhead"><h2 id="h-met">Métricas</h2><span class="sub">Sistema ${SIS_NOME[SIS]}</span></div>
-
-    <div style="display:grid;gap:12px">
-      <h3>Efetivos × comissionados × contratados</h3>
-      <div class="tiles">
-        <div class="tile acc"><span class="k">Efetivos</span><span class="v">${pct(ef,tot)}</span><span class="d">${fmt(ef)} de ${fmt(tot)} vínculos</span></div>
-        <div class="tile acc"><span class="k">Comissionados</span><span class="v">${pct(cm,tot)}</span><span class="d">${fmt(cm)} vínculos</span></div>
-        <div class="tile acc"><span class="k">Contratados</span><span class="v">${pct(ct,tot)}</span><span class="d">${fmt(ct)} vínculos</span></div>
-        <div class="tile"><span class="k">Efetivos por comissionado</span><span class="v">${(ef/cm).toLocaleString('pt-BR',{maximumFractionDigits:2})}</span><span class="d">${fmt(ef)} ÷ ${fmt(cm)}</span></div>
-        <div class="tile"><span class="k">Temporários</span><span class="v">${pct(cm+ct,ef+cm+ct)}</span><span class="d">comissionados + contratados sobre efetivos + comissionados + contratados</span></div>
-      </div>
+  return {
+    comp: `<section class="card" style="display:grid;gap:12px" aria-labelledby="h-met">
+      <div class="sectionhead"><h2 id="h-met">Composição por lotação</h2><span class="sub">Em vermelho, lotações com maioria de comissionados</span></div>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>Secretaria (lotação na folha)</th><th class="n">Vínculos</th><th class="n">Efetivos</th><th class="n">Comiss.</th><th class="n">Contrat.</th><th class="hide-sm">Composição</th></tr></thead>
+        <thead><tr><th>Lotação na folha</th><th class="n">Vínculos</th><th class="n">Efetivos</th><th class="n">Comissionados</th><th class="n">Contratados</th><th class="hide-sm">Distribuição</th></tr></thead>
         <tbody>${secRows}</tbody>
         <tfoot><tr><td>Total</td><td class="n">${tot}</td><td class="n">${pct(ef,tot)}</td><td class="n">${pct(cm,tot)}</td><td class="n">${pct(ct,tot)}</td><td class="hide-sm">${stackBar(V)}</td></tr></tfoot>
       </table></div>
       ${LEG}
-    </div>
-
-    <div style="display:grid;gap:12px">
-      <div class="sectionhead"><h3>Secretarias com limite excedido</h3><span class="sub">${exc.length} órgãos · ${totRealoc} comissionados a realocar</span></div>
-      <p class="note" style="margin:0">Clique numa secretaria para ver os servidores. Nos cargos excedidos aparecem todos os ocupantes, do mais antigo para o mais recente; a quantidade “a realocar” é o que passa da lei. Clique num nome para abrir a ficha na busca.</p>
+    </section>`,
+    exc: exc.length ? `<section class="card" style="display:grid;gap:12px" aria-labelledby="h-exc">
+      <div class="sectionhead"><h2 id="h-exc">Excesso de comissionados</h2><span class="sub">${exc.length} órgãos · ${totRealoc} servidores a realocar</span></div>
+      <p class="note" style="margin:0">Ocupantes em ordem de admissão. “A realocar” é o número acima da quantidade legal do cargo.</p>
       <div class="excs">${excCards}</div>
-    </div>
-
-    <div style="display:grid;gap:12px">
-      <div class="sectionhead"><h3>Para onde realocar: cargos vagos</h3><span class="sub">${vag.length} órgãos · ${totVag} vagas</span></div>
-      <p class="note" style="margin:0">Clique numa secretaria para ver os cargos que estão disponíveis nela.</p>
+    </section>` : '',
+    vag: vag.length ? `<section class="card" style="display:grid;gap:12px" aria-labelledby="h-vag">
+      <div class="sectionhead"><h2 id="h-vag">Vagas disponíveis</h2><span class="sub">${vag.length} órgãos · ${totVag} vagas</span></div>
       <div class="excs">${vagCards}</div>
-    </div>
-  </section>`;
+    </section>` : ''
+  };
 }
 
 /* ---------- Nova secretaria ---------- */
@@ -482,7 +533,7 @@ async function excluirSecretaria(id){
   (FULL.historico = FULL.historico || []).unshift({d:hoje.toISOString(), s:SIS, u:LOGIN, a:'Alteração', n:u.nome, det:`Secretaria excluída · código ${code(u)}`});
   FULL.atualizado = hoje.toISOString(); FULL._rascunho = true; markPend();
   lsSet(DRAFT_KEY, JSON.stringify(await encryptData()));
-  location.hash = 'painel'; refreshAll();
+  location.hash = 'secretarias'; refreshAll();
 }
 
 /* ---------- Painel Gerenciar estrutura ---------- */
@@ -492,12 +543,10 @@ const cargoOptsHtml = (uid, filtro) => (U[uid] ? U[uid].cargos : []).filter(filt
   `<option value="${c.id}">${esc(c.nome)}${c.tipo ? ' [' + c.tipo.toLowerCase() + ']' : ''} – ${code(c)} · ${vfmt(c.valor)} · ${c.vagas} vaga${c.vagas !== 1 ? 's' : ''}</option>`).join('');
 const fld = (id, label, input, hint = '') => `<div class="fld"><label for="${id}">${label}</label>${input}${hint ? `<span class="note">${hint}</span>` : ''}</div>`;
 function abrirGerir(acao){
-  const box = document.getElementById('gerir');
-  box.hidden = false; document.getElementById('gerir-btn').setAttribute('aria-expanded', 'true');
+  if (location.hash !== '#admin') location.hash = 'admin';
   if (acao) selAcao(acao); else if (!ACAO) selAcao('nomear');
-  box.scrollIntoView({behavior:'smooth', block:'start'});
 }
-function fecharGerir(){ document.getElementById('gerir').hidden = true; document.getElementById('gerir-btn').setAttribute('aria-expanded', 'false'); }
+function fecharGerir(){}
 function selAcao(a){
   ACAO = a;
   document.querySelectorAll('[data-acao]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.acao === a)));
@@ -508,7 +557,7 @@ function gErro(t){ document.getElementById('g-msg').innerHTML = `<div class="cal
 async function gOk(n, t){
   if (!n) { gErro('Nada foi alterado.'); return; }
   renderGForm();
-  document.getElementById('g-msg').innerHTML = `<div class="callout ok">${t} Para valer para todos, baixe o <b>dados.enc</b> (na área de atualização) e substitua no GitHub.</div>`;
+  document.getElementById('g-msg').innerHTML = `<div class="callout ok">${t} Publicação pendente: baixe o dados.enc em Administração e substitua o arquivo no GitHub.</div>`;
 }
 function renderGForm(){
   const f = document.getElementById('g-form'), uid0 = (location.hash.startsWith('#sec-') && U[location.hash.slice(5)]) ? location.hash.slice(5) : '';
@@ -518,7 +567,7 @@ function renderGForm(){
       ${fld('g-nome', 'Nome da secretaria', '<input id="g-nome" autocomplete="off" placeholder="Ex.: Secretaria Municipal de Habitação">')}
       ${fld('g-nat', 'Natureza', `<select id="g-nat">${[...new Set([...NATUREZAS, ...D.unidades.map(u => u.grupo)])].map(g => `<option>${esc(g)}</option>`).join('')}<option value="__outra">Outra…</option></select>`)}
       <div id="g-outra-box" hidden>${fld('g-outra', 'Qual natureza?', '<input id="g-outra" autocomplete="off" placeholder="Ex.: Natureza econômica">')}</div>
-      ${fld('g-cod', 'Código', '<input id="g-cod" maxlength="10" autocomplete="off" placeholder="Ex.: HAB">', 'Sugerido pelo nome; usado nos TXT.')}
+      ${fld('g-cod', 'Código', '<input id="g-cod" maxlength="10" autocomplete="off" placeholder="Ex.: HAB">', 'Sugerido a partir do nome.')}
       ${fld('g-lei', 'Lei de criação (opcional)', '<input id="g-lei" autocomplete="off" placeholder="Ex.: Lei Municipal nº 250/2026">')}
     </div>${btn('Criar secretaria')}`;
   else if (ACAO === 'cargo') f.innerHTML = `<div class="g-grid">
@@ -527,7 +576,7 @@ function renderGForm(){
       ${fld('g-nome', 'Nome do cargo', '<input id="g-nome" autocomplete="off" placeholder="Ex.: Coordenação de Tesouraria">')}
       ${fld('g-sym', 'Símbolo', `<select id="g-sym"><option value="">Sem símbolo (valor próprio)</option>${syms}<option value="__novo">Novo símbolo…</option></select>`)}
       <div id="g-novosym" hidden class="g-sub">${fld('g-symcod', 'Código do símbolo novo', '<input id="g-symcod" maxlength="12" autocomplete="off" placeholder="Ex.: CC-10">')}${fld('g-symlei', 'Lei do símbolo (opcional)', '<input id="g-symlei" autocomplete="off" placeholder="Ex.: Lei 189/2024">')}</div>
-      ${fld('g-valor', 'Valor (R$)', '<input id="g-valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.600,00">', 'Obrigatório sem símbolo ou com símbolo novo. Com símbolo existente, deixe em branco para usar o valor dele.')}
+      ${fld('g-valor', 'Valor (R$)', '<input id="g-valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.600,00">', 'Em branco, vale o valor do símbolo.')}
       ${fld('g-qtd', 'Quantidade de vagas', '<input id="g-qtd" type="number" min="1" max="999" value="1">')}
     </div>${btn('Criar cargo')}`;
   else if (ACAO === 'valor') f.innerHTML = `<div class="g-grid">
@@ -537,17 +586,17 @@ function renderGForm(){
       ${fld('g-valor', 'Novo valor (R$)', '<input id="g-valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.700,00 ou salário mínimo">')}
     </div>${btn('Alterar valor')}`;
   else if (ACAO === 'nomear') f.innerHTML = `<div class="g-grid">
-      ${fld('g-mat', 'Matrícula', '<input id="g-mat" autocomplete="off" placeholder="Ex.: 0065700">', 'Se a matrícula já existir, o nome é preenchido sozinho.')}
+      ${fld('g-mat', 'Matrícula', '<input id="g-mat" autocomplete="off" placeholder="Ex.: 0065700">', 'Matrícula já cadastrada preenche o nome.')}
       ${fld('g-nome', 'Nome do servidor', '<input id="g-nome" autocomplete="off">')}
       ${fld('g-uni', 'Secretaria', `<select id="g-uni">${unitOpts(uid0)}</select>`)}
-      ${fld('g-cargo', 'Cargo', '<select id="g-cargo"></select>', 'O vínculo segue o tipo do cargo: comissionado ou contrato.')}
-    </div><div id="g-info" class="note"></div>${btn('Nomear / contratar')}`;
+      ${fld('g-cargo', 'Cargo', '<select id="g-cargo"></select>', 'O vínculo acompanha o tipo do cargo.')}
+    </div><div id="g-info" class="note"></div>${btn('Registrar nomeação')}`;
   else if (ACAO === 'remanejar') f.innerHTML = `<div class="g-grid">
       ${fld('g-busca', 'Servidor (nome ou matrícula)', '<input id="g-busca" type="search" autocomplete="off" placeholder="Digite para buscar">')}
     </div><div id="g-lista" class="g-lista"></div>
     <div class="g-grid">
-      ${fld('g-uni', 'Secretaria de destino', `<select id="g-uni">${['pref', 'saude'].map(sy => `<optgroup label="${SIS_NOME[sy]}">${FULL.unidades.filter(u => u.sis === sy).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(u => `<option value="${u.id}" ${u.id === uid0 ? 'selected' : ''}>${esc(u.nome)} (${code(u)})</option>`).join('')}</optgroup>`).join('')}</select>`, 'Pode ser do outro sistema também.')}
-      ${fld('g-cargo', 'Cargo de destino', '<select id="g-cargo"></select>', 'Primeiro os cargos do mesmo vínculo do servidor; depois, os de outro tipo.')}
+      ${fld('g-uni', 'Secretaria de destino', `<select id="g-uni">${['pref', 'saude'].map(sy => `<optgroup label="${SIS_NOME[sy]}">${FULL.unidades.filter(u => u.sis === sy).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(u => `<option value="${u.id}" ${u.id === uid0 ? 'selected' : ''}>${esc(u.nome)} (${code(u)})</option>`).join('')}</optgroup>`).join('')}</select>`, 'Inclui unidades do outro sistema.')}
+      ${fld('g-cargo', 'Cargo de destino', '<select id="g-cargo"></select>', 'Cargos do mesmo vínculo aparecem primeiro.')}
     </div><div id="g-info" class="note"></div><div id="g-ajtipo-box" hidden></div><div class="toolbar"><button type="submit" class="btn primary">Remanejar</button></div>`;
   else if (ACAO === 'exonerar') f.innerHTML = `<div class="g-grid">
       ${fld('g-busca', 'Nome ou matrícula', '<input id="g-busca" type="search" autocomplete="off" placeholder="Digite para buscar">')}
@@ -578,7 +627,7 @@ function wireGForm(){
     if (pm && pm.ex) t = `${pm.n} foi desligado em ${pm.ex}; será reintegrado.`;
     else if (pm && c && pm.v === vincDoCargo(c) && pm.cl) t = `${pm.n} já ocupa ${C[pm.cl] ? C[pm.cl].nome : pm.c} (${U[pm.u] ? U[pm.u].nome : pm.s}); será remanejado para o cargo escolhido.`;
     else if (pm && c) t = `${pm.n} é ${pm.v.toLowerCase()}; será criado um vínculo ${vincDoCargo(c).toLowerCase()} separado.`;
-    if (c && c.vagas === 0) t += ` Atenção: este cargo não tem vaga livre (${c.oc.length} de ${c.qtd} ocupadas).`;
+    if (c && c.vagas === 0) t += ` Cargo sem vaga livre (${c.oc.length} de ${c.qtd} ocupadas).`;
     info.textContent = t.trim();
   };
   if ($('g-uni') && $('g-cargo') && ACAO !== 'remanejar') { $('g-uni').addEventListener('change', fillCargos); $('g-cargo').addEventListener('change', nomInfo); fillCargos(); }
@@ -637,7 +686,7 @@ function wireGForm(){
       const p = pessoa(), u = U[$('g-uni').value], c = C[$('g-cargo').value]; let t = '';
       if (p) {
         t = `${p.n} (${p.v.toLowerCase()}) está em ${p.cl && C[p.cl] ? C[p.cl].nome + ' – ' : ''}${U[p.u] ? U[p.u].nome : p.s}.`;
-        if (c && c.vagas === 0) t += ` Atenção: o cargo de destino não tem vaga livre.`;
+        if (c && c.vagas === 0) t += ` Cargo de destino sem vaga livre.`;
         if (u && u.sis !== SIS) t += ` O destino é do sistema ${SIS_NOME[u.sis]}: o servidor passará a aparecer lá.`;
         if (p.cl && c && p.cl === c.id) t += ' Ele já ocupa esse cargo.';
       }
@@ -690,7 +739,7 @@ async function submitGForm(e){
     FULL.unidades.push({id, nome:nm, nome_lei: lei || `Criada no sistema em ${dt}`, grupo:natureza, cargos:[], criada:dt, sis:SIS});
     (FULL.historico = FULL.historico || []).unshift({d:hoje.toISOString(), s:SIS, u:LOGIN, a:'Alteração', n:nm, det:`Nova secretaria criada · código ${id.toUpperCase()} · ${natureza}${lei ? ' · ' + lei : ''}`});
     FULL.atualizado = hoje.toISOString(); FULL._rascunho = true; markPend(); lsSet(DRAFT_KEY, JSON.stringify(await encryptData())); refreshAll();
-    return gOk(1, `<b>${esc(nm)}</b> foi criada com o código <code>${id.toUpperCase()}</code>. Agora use “Criar cargo” para incluir os cargos dela.`);
+    return gOk(1, `<b>${esc(nm)}</b> foi criada com o código <code>${id.toUpperCase()}</code>. Os cargos são incluídos em “Novo cargo”.`);
   }
   if (ACAO === 'cargo') {
     const u = U[v('g-uni')], nm = v('g-nome'), tipo = v('g-tipo'), qtd = parseInt(v('g-qtd'), 10);
@@ -800,7 +849,7 @@ async function submitGForm(e){
     if (o === 'pes') { const m = alvo.slice(2), p = P[m]; FULL.pessoas = FULL.pessoas.filter(x => x !== p); det = `Cadastro apagado · mat. ${m}`; }
     FULL.historico.unshift({d:hoje.toISOString(), s:SIS, u:LOGIN, a:'Exclusão', n:nomeAlvo, det});
     FULL.atualizado = hoje.toISOString(); FULL._rascunho = true; markPend(); lsSet(DRAFT_KEY, JSON.stringify(await encryptData()));
-    if (o === 'unid' && location.hash === '#sec-' + alvo.slice(2)) location.hash = 'painel';
+    if (o === 'unid' && location.hash === '#sec-' + alvo.slice(2)) location.hash = 'secretarias';
     refreshAll();
     return gOk(1, `<b>${esc(nomeAlvo)}</b> excluído(a).`);
   }
@@ -817,8 +866,8 @@ async function submitGForm(e){
 /* ---------- Histórico ---------- */
 function historico(){
   const H = (FULL.historico || []).filter(h => !h.s || h.s === SIS);
-  if (!H.length) return `<section class="card" style="display:grid;gap:8px"><h2>Histórico de movimentações</h2><p class="note" style="margin:0">Nenhuma nomeação ou exoneração registrada ainda. Use “Atualizar por arquivo TXT” acima.</p></section>`;
-  return `<section class="card" style="display:grid;gap:12px"><div class="sectionhead"><h2>Histórico de movimentações</h2><span class="sub">${H.length} registro${H.length>1?'s':''}</span></div>
+  if (!H.length) return `<section class="card" style="display:grid;gap:8px"><h2>Movimentações</h2><p class="note" style="margin:0">Nenhuma movimentação registrada neste sistema.</p></section>`;
+  return `<section class="card" style="display:grid;gap:12px"><div class="sectionhead"><h2>Movimentações</h2><span class="sub">${H.length} registro${H.length>1?'s':''}</span></div>
     <div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Ação</th><th>Servidor</th><th>Cargo e órgão</th><th>Usuário</th></tr></thead>
     <tbody>${H.slice(0,200).map(h => `<tr><td class="n">${new Date(h.d).toLocaleString('pt-BR')}</td><td><span class="chip ${h.a==='Exoneração'||h.a==='Fim de contrato'||h.a==='Exclusão'||h.a==='Saída (folha)'?'c-exc':h.a==='Remanejamento'?'c-prov':h.a==='Alteração'?'c-v':'c-ok'}">${esc(h.a)}</span></td><td>${esc(h.n)}</td><td>${esc(h.det)}</td><td>${esc(h.u)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
@@ -837,16 +886,9 @@ function saudeSection(){
     `<tr><td>${esc(k)}</td><td class="n">${c.Efetivo||'–'}</td><td class="n">${c.Contratado||'–'}</td><td class="n"><b>${sumV(c)}</b></td></tr>`).join('');
   return `
   <section class="card" style="display:grid;gap:18px" aria-labelledby="h-sau">
-    <div class="sectionhead"><h2 id="h-sau">Composição da folha da Saúde</h2><span class="sub">Fundo Municipal de Saúde</span></div>
-    <div class="tiles">
-      <div class="tile"><span class="k">Vínculos</span><span class="v">${t}</span></div>
-      <div class="tile acc"><span class="k">Efetivos</span><span class="v">${V.Efetivo||0}</span><span class="d">${pct(V.Efetivo||0,t)}</span></div>
-      <div class="tile acc"><span class="k">Comissionados</span><span class="v">${V.Comissionado||0}</span><span class="d">${pct(V.Comissionado||0,t)}</span></div>
-      <div class="tile acc"><span class="k">Contratados</span><span class="v">${V.Contratado||0}</span><span class="d">${pct(V.Contratado||0,t)}</span></div>
-    </div>
-    ${stackBar(V)}
+    <div class="sectionhead"><h2 id="h-sau">Estrutura da Saúde</h2></div>
     <div style="display:grid;gap:12px">
-      <div class="sectionhead"><h3>Secretaria de Saúde × Lei 230/2026</h3><a href="#sec-saude">Ver cargo por cargo →</a></div>
+      <div class="sectionhead"><h3>Secretaria de Saúde: quadro da Lei 230/2026</h3><a href="#sec-saude">Abrir secretaria</a></div>
       <div class="tiles">
         <div class="tile"><span class="k">Previstos na lei</span><span class="v">${u.previstos}</span></div>
         <div class="tile ok"><span class="k">Ocupados</span><span class="v">${u.ocupados}</span></div>
@@ -859,7 +901,7 @@ function saudeSection(){
       <div style="display:grid;gap:8px"><h3>Por lotação</h3><div class="tbl-wrap"><table>
         <thead><tr><th>Lotação (folha)</th><th class="n">Efet.</th><th class="n">Comis.</th><th class="n">Contr.</th><th class="n">Total</th></tr></thead>
         <tbody>${lotRows}</tbody></table></div></div>
-      <div style="display:grid;gap:8px"><h3>Principais cargos (efetivos e contratados)</h3><div class="tbl-wrap"><table>
+      <div style="display:grid;gap:8px"><h3>Cargos mais frequentes (efetivos e contratados)</h3><div class="tbl-wrap"><table>
         <thead><tr><th>Cargo</th><th class="n">Efet.</th><th class="n">Contr.</th><th class="n">Total</th></tr></thead>
         <tbody>${cgRows}</tbody></table></div></div>
     </div>
@@ -869,13 +911,13 @@ function saudeSection(){
 /* ---------- Detalhe ---------- */
 let filtro = 'todos';
 function detail(id){
-  const u = U[id]; if (!u || u.sis !== SIS) return overview();
+  const u = U[id]; if (!u || u.sis !== SIS) return secretariasView();
   const cargos = u.cargos.filter(c => filtro === 'todos' || (filtro === 'vagos' && c.oc.length < c.qtd) || (filtro === 'exc' && c.oc.length > c.qtd));
   const rows = cargos.map(c => {
     const [lab, cls] = cargoStatus(c);
     const occ = c.oc.length ? c.oc.map(m => { const p = P[m];
         return `<div class="o"><span>${esc(p.n)}</span><span class="mut">· ${esc(p.c)}</span>${p.st==='provavel'?' <span class="chip c-prov">provável</span>':''}</div>`; }).join('')
-      : '<span class="mut">ninguém</span>';
+      : '<span class="mut">—</span>';
     return `<tr><td><code>${code(c)}</code></td><td><div>${esc(c.nome)}${c.tipo ? ` <span class="chip c-v">${esc(c.tipo)}</span>` : ''}</div>${c.nota?`<div class="note">${esc(c.nota)}</div>`:''}</td>
       <td>${esc(simbLabel(c))}</td><td class="n">${vfmt(c.valor)}${notaValor(c) ? ` <span class="info" title="${esc(notaValor(c))}">*</span>` : ''}</td><td class="n">${c.qtd}</td><td class="n">${c.oc.length}</td>
       <td><span class="chip ${cls}">${lab}</span></td><td><div class="occ">${occ}</div></td></tr>`;
@@ -886,7 +928,7 @@ function detail(id){
   const faltam = u.cargos.filter(c => c.oc.length < c.qtd);
   const saude = '';
   main.innerHTML = `<div class="detail">
-    <button class="back" id="back" type="button">← Voltar para todas as secretarias</button>
+    <button class="back" id="back" type="button">← Secretarias</button>
     <div style="display:grid;gap:4px"><h2>${esc(u.nome)}</h2><div class="sub">Código: <code>${code(u)}</code> · ${esc(u.grupo)} · ${u.criada ? esc(u.nome_lei) : 'Na lei: ' + esc(u.nome_lei)}</div>
       ${u.criada && !u.cargos.length ? `<div><button type="button" class="btn small" id="del-sec">Excluir esta secretaria</button> <span class="note">Só é possível enquanto não tiver cargos.</span></div>` : ''}</div>
     ${saude}
@@ -908,11 +950,11 @@ function detail(id){
         <thead><tr><th>Código</th><th>Cargo</th><th>Símbolo</th><th class="n">Vencimento</th><th class="n">${u.auto ? 'Qtd.' : 'Qtd. lei'}</th><th class="n">Na folha</th><th>Situação</th><th>Ocupantes (cargo na folha)</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
     </section>
-    ${u.ne.length ? `<section class="card" style="display:grid;gap:12px"><h3>Comissionados sem correspondência na lei (${u.ne.length})</h3>
-      <p class="note" style="margin:0">Estão nesta secretaria na folha, mas o cargo que ocupam não existe nela pela nova lei. Precisam ser reenquadrados num cargo vago ou exonerados.</p>
+    ${u.ne.length ? `<section class="card" style="display:grid;gap:12px"><h3>Comissionados sem correspondência (${u.ne.length})</h3>
+      <p class="note" style="margin:0">O cargo registrado na folha não existe nesta secretaria na Lei 230/2026. Requer reenquadramento em cargo vago ou exoneração.</p>
       <div class="list">${ne}</div></section>` : ''}
   </div>`;
-  document.getElementById('back').addEventListener('click', () => { location.hash = 'painel'; });
+  document.getElementById('back').addEventListener('click', () => { location.hash = 'secretarias'; });
   const del = document.getElementById('del-sec');
   if (del) del.addEventListener('click', () => {
     if (del.dataset.conf) excluirSecretaria(id);
@@ -921,11 +963,25 @@ function detail(id){
   main.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filtro = b.dataset.f; detail(id); }));
 }
 
+const TABS = ['painel', 'secretarias', 'servidores', 'movimentacoes', 'admin'];
+let TAB_ATUAL = null;
 function route(){
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1) || 'painel';
   if (h.startsWith('sec-') && U[h.slice(4)] && U[h.slice(4)].sis !== SIS) { SIS = U[h.slice(4)].sis; lsSet('cargos-lei230-sistema', SIS); recompute(); renderSis(); doSearch(); }
-  if (h.startsWith('sec-')) { detail(h.slice(4)); window.scrollTo(0, document.getElementById('main').offsetTop - 10); }
-  else overview();
+  const tab = h.startsWith('sec-') ? 'secretarias' : TABS.includes(h) ? h : 'painel';
+  document.querySelectorAll('[data-tab]').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.getElementById('view-servidores').hidden = tab !== 'servidores';
+  document.getElementById('view-admin').hidden = tab !== 'admin';
+  main.hidden = tab === 'servidores' || tab === 'admin';
+  if (h.startsWith('sec-')) detail(h.slice(4));
+  else if (tab === 'painel') painel();
+  else if (tab === 'secretarias') secretariasView();
+  else if (tab === 'movimentacoes') main.innerHTML = historico();
+  else main.innerHTML = '';
+  if (tab === 'admin') { renderNotas(); if (!ACAO) selAcao('nomear'); }
+  if (tab === 'servidores') q.focus();
+  const chave = h.startsWith('sec-') ? h : tab;
+  if (chave !== TAB_ATUAL) { window.scrollTo(0, 0); TAB_ATUAL = chave; }
 }
 window.addEventListener('hashchange', () => { filtro = 'todos'; if (D) route(); });
 /* ================= Vencimentos (Anexo I da Lei 230/2026 e Anexo I da Lei 147/2023) ================= */
@@ -1053,7 +1109,7 @@ function setSis(s){
   if (s === SIS) return;
   SIS = s; lsSet('cargos-lei230-sistema', s);
   IMP = null; const ib = document.getElementById('imp-preview'); if (ib) ib.innerHTML = '';
-  if (location.hash.startsWith('#sec-')) location.hash = 'painel';
+  if (location.hash.startsWith('#sec-')) location.hash = 'secretarias';
   refreshAll();
 }
 function renderSis(){
@@ -1062,10 +1118,10 @@ function renderSis(){
     ? 'Sistema Saúde · Secretaria de Saúde e Hospital Municipal · folha do Fundo Municipal de Saúde'
     : 'Sistema Prefeitura · secretarias e órgãos da Lei 230/2026 · folha da Prefeitura';
   document.getElementById('imp-sis').textContent = SIS_NOME[SIS];
-  document.getElementById('imp-label').textContent = `Escolher PDF da folha – ${SIS_NOME[SIS]}`;
+  document.getElementById('imp-label').textContent = `Selecionar PDF (${SIS_NOME[SIS]})`;
   const ult = (FULL.importacoes || []).filter(x => x.sis === SIS).slice(-1)[0];
-  document.getElementById('imp-ult').textContent = ult ? `Última importação: folha de ${ult.mes} (emitida em ${ult.emissao}), importada em ${new Date(ult.d).toLocaleString('pt-BR')} por ${ult.u}.`
-    : 'Nenhuma folha importada ainda neste sistema; os dados atuais vêm da folha de outubro/2026.';
+  document.getElementById('imp-ult').textContent = ult ? `Última importação: folha de ${ult.mes}, em ${new Date(ult.d).toLocaleDateString('pt-BR')} (${ult.u}).`
+    : 'Base atual: folha de outubro/2026.';
 }
 function refreshAll(){ recompute(); renderSis(); doSearch(); route(); renderTools(); }
 
@@ -1095,7 +1151,7 @@ async function doLogin(e){
       catch(_) { clearDraft(); }
     }
     document.getElementById('login-card').hidden = true;
-    document.getElementById('app').hidden = false;
+    showApp(true);
     document.getElementById('who').textContent = login;
     document.getElementById('senha').value = '';
     refreshAll();
@@ -1104,7 +1160,8 @@ async function doLogin(e){
       'Não foi possível ler usuarios.json ou dados.enc. Abra o sistema pelo endereço do GitHub Pages, não pelo arquivo no computador.';
   } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
 }
-function logout(){ KEY = null; D = null; FULL = null; LOGIN = ''; document.getElementById('app').hidden = true; document.getElementById('login-card').hidden = false; document.getElementById('main').innerHTML = ''; document.getElementById('results').innerHTML = ''; q.value = ''; }
+function showApp(on){ ['app', 'tb-right', 'tabs', 'sis-sub'].forEach(id => document.getElementById(id).hidden = !on); document.getElementById('login-card').hidden = on; }
+function logout(){ KEY = null; D = null; FULL = null; LOGIN = ''; showApp(false); history.replaceState(null, '', location.pathname); document.getElementById('main').innerHTML = ''; document.getElementById('results').innerHTML = ''; q.value = ''; }
 
 /* ================= Atualização por TXT ================= */
 const STOP = new Set(['de','da','do','das','dos','e','a','o','as','os','para','na','no','em','p','municipal','secretaria','sec','cc']);
@@ -1641,7 +1698,7 @@ function renderImp(){
   const nCom = [...I.novos, ...I.mudou].filter(x => x.v === 'Comissionado').length;
   const E = I.estr, temEstr = E && (E.novasU.length || E.novosC.length || E.ligar);
   const estrHtml = temEstr ? `<details class="imp-sec" open><summary>Estrutura da Saúde: ${E.novasU.length} unidade(s) nova(s), ${E.novosC.length} cargo(s) novo(s), ${E.ligar} servidor(es) a ligar</summary>
-      <p class="note" style="margin:0 0 8px">Cada lotação da folha vira uma unidade, como uma secretaria. Lotações com “comissionados” no nome seguem a estrutura da lei (Secretaria de Saúde e Hospital); as demais são de contratados, e as de efetivos ficam como unidades de efetivos.</p>
+      <p class="note" style="margin:0 0 8px">Cada lotação da folha corresponde a uma unidade. Lotações de comissionados seguem a estrutura legal (Secretaria de Saúde e Hospital); as demais formam unidades de contratados ou de efetivos.</p>
       ${E.novasU.length ? `<div class="tbl-wrap"><table><thead><tr><th>Unidade nova</th><th>Tipo</th><th>Cargos</th></tr></thead><tbody>${E.novasU.map(u => { const cs = E.novosC.filter(c => c._lot === u.lot); return `<tr><td><b>${esc(u.nome)}</b><div class="note">${esc(u.lot)}</div></td><td>${u.grupo === 'Unidades de efetivos' ? 'Efetivos' : 'Contratados'}</td><td class="note">${esc(cs.map(c => c.nome).join(', '))}</td></tr>`; }).join('')}</tbody></table></div>` : ''}</details>` : '';
   const algo = I.novos.length + I.mudou.length + I.sairam.length + (temEstr ? 1 : 0);
   box.innerHTML = `<div class="callout ok">PDF <b>${esc(I.arquivo)}</b> · folha ${esc(SIS_NOME[I.sis])} de <b>${esc(I.mes || '?')}</b>${I.emissao ? ` (emitida em ${esc(I.emissao)})` : ''} · ${I.total} servidores lidos.</div>
@@ -1651,11 +1708,11 @@ function renderImp(){
       <div class="tile bad"><span class="k">Não constam</span><span class="v">${I.sairam.length}</span><span class="d">estão no sistema, não no PDF</span></div>
       <div class="tile"><span class="k">Sem mudança</span><span class="v">${I.iguais.length}</span></div>
     </div>
-    ${nCom ? `<p class="note" style="margin:0">Para os comissionados, confira o cargo da lei sugerido em cada linha. Os cargos de nome igual em outra secretaria ou genéricos (como “Coordenador(a)”) vêm sem sugestão.</p>` : ''}
+    ${nCom ? `<p class="note" style="margin:0">Confira o cargo da lei sugerido para cada comissionado. Cargos genéricos, como “Coordenador(a)”, ficam sem sugestão.</p>` : ''}
     <details class="imp-sec" ${I.novos.length ? 'open' : ''}><summary>Entraram (${I.novos.length})</summary>${tab(I.novos, 'novo')}</details>
     <details class="imp-sec" ${I.mudou.length ? 'open' : ''}><summary>Mudaram (${I.mudou.length})</summary>${tab(I.mudou, 'mudou')}</details>
     <details class="imp-sec" ${I.sairam.length ? 'open' : ''}><summary>Não constam no PDF (${I.sairam.length})</summary>
-      <p class="note" style="margin:0 0 8px">Marcados serão desligados (saem das contagens e ficam na busca com a data). Desmarque quem não deve sair.</p>${saiTab}</details>
+      <p class="note" style="margin:0 0 8px">Os marcados serão desligados e permanecem na consulta com a data de saída.</p>${saiTab}</details>
     ${estrHtml}
     <div class="toolbar"><button type="button" class="btn primary" id="imp-aplicar" ${algo ? '' : 'disabled'}>Aplicar atualização da folha</button><button type="button" class="btn" id="imp-cancelar">Cancelar</button>
       ${algo ? '' : '<span class="note">Nada a atualizar: o sistema já está igual a este PDF.</span>'}</div>`;
@@ -1703,7 +1760,7 @@ async function aplicarImp(){
   FULL.atualizado = hoje.toISOString(); FULL._rascunho = true; markPend();
   lsSet(DRAFT_KEY, JSON.stringify(await encryptData()));
   IMP = null; refreshAll();
-  impBox().innerHTML = `<div class="callout ok">Folha ${esc(SIS_NOME[I.sis])} de ${esc(I.mes)} aplicada: ${nN} entrada${nN !== 1 ? 's' : ''}, ${nM} mudança${nM !== 1 ? 's' : ''}, ${nS} saída${nS !== 1 ? 's' : ''}${estr && (estr.novasU.length || estr.novosC.length) ? `; ${estr.novasU.length} unidade(s) e ${estr.novosC.length} cargo(s) criados` : ''}. Para valer para todos, baixe o <b>dados.enc</b> abaixo e substitua no GitHub.</div>`;
+  impBox().innerHTML = `<div class="callout ok">Folha ${esc(SIS_NOME[I.sis])} de ${esc(I.mes)} aplicada: ${nN} entrada${nN !== 1 ? 's' : ''}, ${nM} mudança${nM !== 1 ? 's' : ''}, ${nS} saída${nS !== 1 ? 's' : ''}${estr && (estr.novasU.length || estr.novosC.length) ? `; ${estr.novasU.length} unidade(s) e ${estr.novosC.length} cargo(s) criados` : ''}. Publicação pendente: baixe o dados.enc em Administração e substitua o arquivo no GitHub.</div>`;
 }
 
 /* ================= Painel de ferramentas ================= */
@@ -1729,9 +1786,9 @@ function renderTools(){
   const st = document.getElementById('save-state');
   const pend = FULL._rascunho ? getPend() : [];
   st.innerHTML = pend.includes(SIS)
-    ? `<div class="callout">Há alterações no sistema ${SIS_NOME[SIS]} feitas neste navegador que ainda não estão no GitHub (${new Date(FULL.atualizado).toLocaleString('pt-BR')}). O arquivo dados.enc guarda os dois sistemas: baixe uma vez e substitua no GitHub.
-       <div class="toolbar" style="margin-top:8px"><button type="button" class="btn primary" id="dl-dados">Baixar dados.enc</button><button type="button" class="btn" id="discard">Descartar alterações deste navegador</button></div></div>`
-    : `<div class="note">Sistema ${SIS_NOME[SIS]} em dia com o arquivo publicado.</div>`;
+    ? `<div class="callout">Alterações locais no sistema ${SIS_NOME[SIS]} (${new Date(FULL.atualizado).toLocaleString('pt-BR')}) ainda não publicadas. O dados.enc reúne os dois sistemas: baixe o arquivo e substitua-o no GitHub.
+       <div class="toolbar" style="margin-top:8px"><button type="button" class="btn primary" id="dl-dados">Baixar dados.enc</button><button type="button" class="btn" id="discard">Descartar alterações locais</button></div></div>`
+    : `<div class="note">Dados sincronizados com o arquivo publicado.</div>`;
   const dl = document.getElementById('dl-dados');
   if (dl) dl.addEventListener('click', async () => download('dados.enc', JSON.stringify(await encryptData())));
   const ds = document.getElementById('discard');
@@ -1758,8 +1815,6 @@ async function saveUser(e){
   document.getElementById('dl-users').addEventListener('click', ev => { ev.preventDefault(); download('usuarios.json', JSON.stringify(USERS, null, 1)); });
 }
 document.getElementById('login-form').addEventListener('submit', doLogin);
-document.getElementById('gerir-btn').addEventListener('click', () => { const g = document.getElementById('gerir'); g.hidden ? abrirGerir() : fecharGerir(); });
-document.getElementById('gerir-fechar').addEventListener('click', fecharGerir);
 document.querySelectorAll('[data-acao]').forEach(b => b.addEventListener('click', () => selAcao(b.dataset.acao)));
 document.getElementById('g-form').addEventListener('submit', submitGForm);
 document.getElementById('logout').addEventListener('click', logout);
